@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGC - Sua Loja de Jogos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/icons/store_icon.png" alt="NGC Logo" class="logo">
+                <h1 class="brand-name">NGC</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="#store" class="nav-link">Loja</a>
+                <a href="#categories" class="nav-link">Categorias</a>
+                <a href="#about" class="nav-link">Sobre</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Buscar jogos..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 <span class="cart-count">0</span>
+                </button>
+                <button class="login-btn" onclick="openLoginModal()">Entrar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2 class="hero-title">Descubra os Melhores Jogos</h2>
+            <p class="hero-subtitle">Sua próxima aventura está aqui. Explore nossa coleção de jogos incríveis.</p>
+            <button class="cta-button">Explorar Agora</button>
+        </div>
+        <div class="hero-image">
+            <img src="C:\Users\BEN0062933.EDUCA\OneDrive - Firjan\AV70 - NGC\ngc_store\frontend\assets\images\games\F1 25.jpg" alt="Jogo em Destaque">
+        </div>
+    </section>
+
+    <!-- Game Carousel -->
+    <section class="carousel-section" id="featured">
+        <div class="container">
+            <h3 class="section-title">Jogos em Destaque</h3>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Jogos serão carregados dinamicamente -->
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h3 class="section-title">Categorias</h3>
+            <div class="categories-nav">
+                <!-- Categorias serão carregadas dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="games-section" id="store">
+        <div class="container">
+            <h3 class="section-title">Todos os Jogos</h3>
+            <div class="games-grid" id="games-grid">
+                <!-- Jogos serão carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NGC Store</h4>
+                    <p>Sua loja de jogos favorita</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <a href="#home">Início</a>
+                    <a href="#store">Loja</a>
+                    <a href="#about">Sobre</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <a href="#contact">Contato</a>
+                    <a href="#help">Ajuda</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NGC Store. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h3>Entrar na NGC</h3>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário ou Email:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Entrar</button>
+            </form>
+            <p class="modal-footer">
+                Não tem conta? <a href="#" onclick="openRegisterModal()">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h3>Criar Conta NGC</h3>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">Usuário:</label>
+                    <input type="text" id="reg-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email:</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Senha:</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Cadastrar</button>
+            </form>
+            <p class="modal-footer">
+                Já tem conta? <a href="#" onclick="openLoginModal()">Entrar</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Game Details Modal -->
+    <div class="modal" id="game-modal">
+        <div class="modal-content game-modal-content">
+            <span class="close" onclick="closeGameModal()">&times;</span>
+            <div class="game-details" id="game-details">
+                <!-- Detalhes do jogo serão carregados dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrinho de Compras</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Itens do carrinho serão carregados dinamicamente -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cart-total">0,00</span></strong>
+            </div>
+            <button class="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content checkout-modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h3>Finalizar Compra</h3>
+            
+            <div class="checkout-summary">
+                <h4>Resumo do Pedido</h4>
+                <div class="checkout-items" id="checkout-items">
+                    <!-- Itens serão carregados dinamicamente -->
+                </div>
+                <div class="checkout-total">
+                    <strong>Total: R$ <span id="checkout-total">0,00</span></strong>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <h4>Forma de Pagamento</h4>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="credit" checked>
+                        <span class="payment-icon">💳</span>
+                        <span class="payment-text">Cartão de Crédito</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="debit">
+                        <span class="payment-icon">💳</span>
+                        <span class="payment-text">Cartão de Débito</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="boleto">
+                        <span class="payment-icon">📄</span>
+                        <span class="payment-text">Boleto Bancário</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="pix">
+                        <span class="payment-icon">📱</span>
+                        <span class="payment-text">PIX</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="payment-form" id="payment-form">
+                <!-- Formulário de pagamento será carregado dinamicamente -->
+            </div>
+            
+            <div class="checkout-actions">
+                <button class="cancel-btn" onclick="closeCheckoutModal()">Cancelar</button>
+                <button class="confirm-btn" onclick="processPayment()">Confirmar Pagamento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Result Modal -->
+    <div class="modal" id="payment-result-modal">
+        <div class="modal-content payment-result-content">
+            <span class="close" onclick="closePaymentResultModal()">&times;</span>
+            <div class="payment-result" id="payment-result">
+                <!-- Resultado do pagamento será carregado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
